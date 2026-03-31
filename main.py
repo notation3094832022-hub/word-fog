@@ -128,6 +128,7 @@ async def _global_exception_handler(request: Request, exc: Exception) -> JSONRes
 
 # ── Health (sanitized — no internal IDs) ────────────────────────
 @app.get("/health")
+@app.head("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
 
